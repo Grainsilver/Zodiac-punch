@@ -61,7 +61,8 @@ export function Experience({ children, waitlistCount }: { children: ReactNode; w
             </div>
             {waitlistCount !== null && waitlistCount > 0 && (
               <p className="mt-6 text-sm text-mist">
-                <span className="font-semibold text-white">{waitlistCount.toLocaleString()}</span> people already on the waitlist
+                <span className="font-semibold text-white">{waitlistCount.toLocaleString()}</span>{" "}
+{waitlistCount === 1 ? "person is" : "people are"} already on the waitlist
               </p>
             )}
           </div>
