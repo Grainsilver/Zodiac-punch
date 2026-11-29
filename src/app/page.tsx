@@ -12,16 +12,18 @@ async function getWaitlistCount(): Promise<number | null> {
   const { count, error } = await supabase
     .from("leads")
     .select("id", { count: "exact", head: true })
-    .eq("category", "waitlist");
+        .eq("category", "waitlist")
+    .neq("source", "sample");
   return error ? null : count;
 }
 
 // Facts taken from zodiacpunchllc.com (Nov 2026).
+// Facts from zodiacpunchllc.com and the official launch can design (Nov 2026).
 const FACTS = [
-  { k: "Base", v: "Premium Blanco tequila" },
-  { k: "Strength", v: "7.5% ABV" },
-  { k: "Format", v: "12 oz slim can" },
-  { k: "Designs", v: "One for each of the 12 signs" },
+  { k: "Style", v: "Tequila-based punch cocktail" },
+  { k: "Strength", v: "7.5% ABV / 15 proof" },
+  { k: "Format", v: "12 oz (355 ml) can" },
+  { k: "Flavor", v: "One flavor for all 12 signs" },
 ];
 
 export default async function Home() {

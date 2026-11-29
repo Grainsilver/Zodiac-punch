@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Zodiac Punch | Sip the Stars (Prototype)",
-  description: "A tequila cocktail with a can for every zodiac sign. Launching 2027. Join the waitlist.",
+    description: "One can. One flavor. All 12 zodiac signs. Launching 2027. Join the waitlist.",
   robots: { index: false, follow: false }, // prototype: keep out of search engines
 };
 

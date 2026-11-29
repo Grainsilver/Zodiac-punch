@@ -38,7 +38,7 @@ export function LeadForm({ sign, onSignChange }: { sign: ZodiacSign; onSignChang
       <div role="status" className="rounded-3xl border border-gold/30 bg-ink p-10 text-center">
         <p className="font-display text-5xl text-gold">✦</p>
         <h3 className="mt-4 font-display text-3xl">{state.message}</h3>
-        <p className="mt-3 text-mist">A confirmation email is on its way.</p>
+        
       </div>
     );
   }
