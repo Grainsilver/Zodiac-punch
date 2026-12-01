@@ -180,13 +180,13 @@ export function ZodiacWheel({ sign, onPick }: { sign: ZodiacSign; onPick: (slug:
                   className="cursor-pointer outline-none [&:focus-visible>path]:stroke-white"
                   style={{ transform: `translate(${ox - C}px, ${oy - C}px)`, transition: "transform .4s" }}
                 >
-                  <path
+                                    <path
                     d={segmentPath(i)}
                     fill={hue(i)}
-                    fillOpacity={active ? 1 : 0.55}
-                    stroke={active ? "#e0b04f" : "#07070f"}
                     strokeWidth={active ? 3 : 2}
-                    className="transition-[fill-opacity] duration-300 hover:fill-opacity-90"
+                    // theme-aware: slice strength and separators come from CSS variables
+                    style={{ fillOpacity: active ? 1 : "var(--zp-slice)", stroke: active ? "var(--color-gold)" : "var(--color-night)" }}
+                    className="transition-[fill-opacity] duration-300"
                   />
                   {/* counter-rotate the glyph so it stays upright */}
                   <text
@@ -196,6 +196,9 @@ export function ZodiacWheel({ sign, onPick }: { sign: ZodiacSign; onPick: (slug:
                     dominantBaseline="central"
                     fontSize={active ? 34 : 28}
                     fill="#fff"
+                                        stroke="rgba(0,0,0,0.35)"
+                    strokeWidth={3}
+                    paintOrder="stroke"
                     style={{ transform: `rotate(${-rotation}deg)`, transformOrigin: `${gx}px ${gy}px`, transition: "transform .7s cubic-bezier(.2,.8,.2,1)" }}
                     className="pointer-events-none select-none motion-reduce:transition-none"
                   >

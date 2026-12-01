@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* PROTOTYPE palette: deep night + gold. Swap for Zodiac Punch's real brand colours. */
+/* Dark theme (default): deep night + gold. */
 @theme {
   --color-night: #07070f;
   --color-ink: #11111f;
@@ -11,14 +11,36 @@
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
+/* Light theme: colours sampled from the official Zodiac Punch can.
+   cream = the can's lettering, accent = the can's deep orange edge.
+   Tailwind v4 utilities read these variables, so every bg-night / text-white / text-gold flips automatically.
+   ("white" means "main text colour" in this codebase, so it becomes deep brown here.) */
+[data-theme="light"] {
+  --color-night: #fff4e8;     /* page background (cream) */
+  --color-ink: #ffe8d2;       /* cards and bands (peach) */
+  --color-white: #2b140c;     /* main text (deep brown), 16:1 on cream */
+  --color-mist: #7a4a33;      /* secondary text, 6.8:1 */
+  --color-gold: #b8430f;      /* accent (burnt orange), 5:1 */
+  --color-gold-soft: #963509; /* accent hover */
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Zodiac wheel: how strong the unselected slices are in each theme. */
+:root { --zp-slice: 0.55; }
+[data-theme="light"] { --zp-slice: 0.92; }
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   background: var(--color-night);
-  color: #fff;
+  color: var(--color-white);
   font-family: var(--font-sans);
+  transition: background-color 0.3s, color 0.3s;
   -webkit-font-smoothing: antialiased;
 }
 
